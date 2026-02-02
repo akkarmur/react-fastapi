@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { LogStats, SourceStats } from '../types';
-import { Activity, AlertOctagon, AlertTriangle, Info, Calendar } from 'lucide-react';
+import { Activity, AlertOctagon, AlertTriangle, Info } from 'lucide-react';
 import { StatCard } from '../components/StatCard';
 import { CustomDatePicker } from '../components/CustomDatePicker';
 import {
