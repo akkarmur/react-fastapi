@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { Log, LogCreate, LogSeverity, LogUpdate } from '../types';
 import { format } from 'date-fns';
-import { Search, Plus, Filter, Trash2, Edit2, ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
+import { Search, Plus, Trash2, Edit2, ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import clsx from 'clsx';
 import { Modal } from '../components/Modal';
 import { LogForm } from '../components/LogForm';
@@ -28,7 +28,7 @@ export const LogsList = () => {
     const [deletingLog, setDeletingLog] = useState<Log | null>(null); // Added deletingLog state
 
     // Fetch Logs
-    const { data: logs, isLoading, isPlaceholderData } = useQuery<Log[]>({
+    const { data: logs, isLoading } = useQuery<Log[]>({
         queryKey: ['logs', page, limit, search, severity, source, sortBy, sortOrder],
         queryFn: async () => {
             const params = new URLSearchParams();

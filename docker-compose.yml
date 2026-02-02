@@ -9,9 +9,14 @@ services:
       - POSTGRES_DB=logs_db
     ports:
       - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   backend:
-    build: 
+    build:
       context: ./backend
       dockerfile: Dockerfile
     volumes:
@@ -21,7 +26,8 @@ services:
     environment:
       - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/logs_db
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   frontend:
     build:

@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import React, { useEffect, useRef } from 'react';
-import clsx from 'clsx';
+
 
 interface ModalProps {
     isOpen: boolean;

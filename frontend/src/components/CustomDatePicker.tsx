@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -29,7 +29,8 @@ export const CustomDatePicker = ({
 }: CustomDatePickerProps) => {
 
     // Custom Input Component to match the design
-    const CustomInput = forwardRef(({ value, onClick, className }: any, ref: any) => (
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const CustomInput = forwardRef(({ value, onClick }: any, ref: any) => (
         <div
             className="relative group cursor-pointer"
             onClick={onClick}
@@ -57,7 +58,7 @@ export const CustomDatePicker = ({
     return (
         <DatePicker
             selected={selected}
-            onChange={(date: Date) => onChange(date)}
+            onChange={(date: Date | null) => { if (date) onChange(date); }}
             showTimeSelect
             timeFormat="HH:mm"
             timeIntervals={15}
